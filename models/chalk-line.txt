@@ -1,0 +1,2 @@
+ball hidden
+mesh chalk-line.glb size=100 at=0,0,-50

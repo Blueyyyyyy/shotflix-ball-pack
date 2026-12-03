@@ -1,0 +1,2 @@
+material filling plastic #FF6A23 rough=0.29
+sphere filling r=45.8

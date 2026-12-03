@@ -1,0 +1,2 @@
+material filling glass #238DA2 opacity=0.24 rough=0.23
+sphere filling r=50

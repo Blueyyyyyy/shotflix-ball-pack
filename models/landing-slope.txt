@@ -1,0 +1,1 @@
+mesh landing-ramp.glb size=140 at=70,0,8

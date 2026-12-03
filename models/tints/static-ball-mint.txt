@@ -1,0 +1,2 @@
+material filling glass #239166 opacity=0.24 rough=0.23
+sphere filling r=50

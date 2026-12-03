@@ -1,0 +1,2 @@
+material filling plastic #FFF4DE rough=0.29
+sphere filling r=45.8

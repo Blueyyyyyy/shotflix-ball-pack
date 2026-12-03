@@ -1,0 +1,5 @@
+material frame metal #173755 rough=0.37
+box frame size=9,9,60 at=151,-48,30
+box frame size=9,9,60 at=151,48,30
+box frame size=9,9,60 at=218,-48,30
+box frame size=9,9,60 at=218,48,30

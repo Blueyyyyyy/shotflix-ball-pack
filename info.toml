@@ -1,0 +1,10 @@
+[meta]
+name = "ShotFlix Ball Pack 1"
+version = "1"
+author = "ShotFlix"
+description = "I made 10 balls including my own signature ball."
+min_host = "0.31.0"
+
+[script]
+files = ["main.as", "colors.as", "static.as", "tornado.as", "fortune.as", "fortune-faces.as"]
+assets = ["models/*.glb", "models/*.txt", "models/tints/*.txt", "previews/*.png", "sounds/*.wav"]

@@ -1,0 +1,1 @@
+mesh tornado-clouds.glb size=83.37604 at=0.04365,-0.15973,13.13318

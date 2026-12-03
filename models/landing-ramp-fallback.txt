@@ -1,0 +1,12 @@
+material landing metal #488FC4 rough=0.38
+material trim glow #38A8FF bright=2.4
+material frame metal #173755 rough=0.37
+mesh landing-ramp.glb size=140 at=70,0,8
+box landing size=88,112,19 at=184,0,66.5
+box trim size=88,2.4,2.2 at=184,-56,76
+box trim size=88,2.4,2.2 at=184,56,76
+box trim size=2.4,112,2.2 at=228,0,76
+box frame size=9,9,60 at=151,-48,30
+box frame size=9,9,60 at=151,48,30
+box frame size=9,9,60 at=218,-48,30
+box frame size=9,9,60 at=218,48,30

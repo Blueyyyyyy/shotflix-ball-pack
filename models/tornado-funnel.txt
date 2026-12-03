@@ -1,0 +1,1 @@
+mesh tornado-funnel.glb size=55.10000 at=1.39444,-0.56330,-35.50000

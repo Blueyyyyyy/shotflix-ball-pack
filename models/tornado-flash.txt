@@ -1,0 +1,2 @@
+material flash glow #B2BBC5 bright=0.85
+mesh tornado-clouds.glb size=83.37604 at=0.04365,-0.15973,13.13318 material=flash

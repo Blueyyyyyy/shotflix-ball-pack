@@ -1,0 +1,7 @@
+material shell glass #909499 opacity=0.18 rough=0.23
+material fleck glass #C4C8CE opacity=0.40 rough=0.24
+ball hidden
+sphere shell r=50
+sphere fleck r=0.9 at=-13,-40,25
+sphere fleck r=0.65 at=-20,-38,23
+sphere fleck r=0.74 at=40,19,-21

@@ -1,0 +1,2 @@
+material filling plastic #818A9D rough=0.29
+sphere filling r=45.8

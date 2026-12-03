@@ -1,0 +1,5 @@
+material electrode glow #EB4589 bright=2.5
+material hot glow #FFCFDF bright=2.4
+ball hidden
+sphere electrode r=6.6
+sphere hot r=3.3 at=0,-5,2

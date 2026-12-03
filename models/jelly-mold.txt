@@ -1,0 +1,3 @@
+material marker glass opacity=0
+ball hidden
+sphere marker r=0.5
