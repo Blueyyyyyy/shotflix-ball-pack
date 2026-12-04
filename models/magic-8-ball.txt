@@ -1,3 +1,7 @@
-material marker glass opacity=0
+material glass glass #598BD8 opacity=0.13 rough=0.18
+material backdrop plastic #101831 rough=0.84
 ball hidden
-sphere marker r=0.5
+group shell facing
+mesh magic-8-shell.glb size=99.99997 at=-2.65855,-0.00000,-49.99999
+mesh magic-8-lens.glb size=48.29320 at=44.38289,-0.00000,-24.14660 material=glass
+sphere backdrop r=30 at=-23,0,0 scale=0.10,1,1

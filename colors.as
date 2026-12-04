@@ -5,16 +5,7 @@ const array<string> colorNames = {"Custom / original", "Cherry red", "Tangerine"
                                   "Violet", "Hot pink", "Pearl", "Smoke"};
 const string staticTintDefault = "Smoky purple / custom";
 
-[Setting name="Static Ball glass tint"
-choices="Smoky purple / custom|Cherry red|Tangerine|Lemon|Lime|Mint|Ice blue|Royal blue|Indigo|Violet|Hot pink|Pearl|Smoke"
-description="10 balls: Tornado has its own thunderstorm.
-Magic 8 Ball gives you a new answer when you land a hop.
-Chalk Line leaves a trail. Bubble Wrap pops when you land.
-Iron Bloom sheds filings on hard bounces.
-My ShotFli signature ball builds a little blue ramp and platform on big drops.
-Static Ball's arcs follow your track contact.
-Riso Pop, Jelly Mold, and Wood Inlay round out the pack.
-Jelly Mold, Bubble Wrap, and Static Ball's glass have color pickers."]
+[Setting hidden choices="Smoky purple / custom|Cherry red|Tangerine|Lemon|Lime|Mint|Ice blue|Royal blue|Indigo|Violet|Hot pink|Pearl|Smoke"]
 string staticGlassTint = staticTintDefault;
 
 UI::Window@ colorWindow;
@@ -41,26 +32,13 @@ string ColorSkin(const string &in selected)
 
 int SavedColor(const string &in skin)
 {
-    int index = skin == "static-ball" ? colorNames.find(staticGlassTint)
-                                     : colorIds.find(Storage::Get(skin + "-color", ""));
+    int index = colorIds.find(Storage::Get(skin + "-color", ""));
     return index > 0 ? index : 0;
 }
 
 void SaveColor(const string &in skin, int color)
 {
-    if (skin != "static-ball")
-    {
-        Storage::Set(skin + "-color", colorIds[color]);
-        return;
-    }
-    for (uint i = 0; i < Settings::Count(); i++)
-    {
-        if (Settings::Plugin(i) + "." == prefix && Settings::Name(i) == "Static Ball glass tint")
-        {
-            Settings::Set(i, color == 0 ? staticTintDefault : colorNames[color]);
-            return;
-        }
-    }
+    Storage::Set(skin + "-color", colorIds[color]);
 }
 
 void ClearTint()
@@ -142,6 +120,10 @@ void FillColorMenu(bool glass)
 
 void MakeColorMenu()
 {
+    int legacyColor = colorNames.find(staticGlassTint);
+    if (legacyColor > 0 && Storage::Get("static-ball-color", "unset") == "unset")
+        SaveColor("static-ball", legacyColor);
+
     @colorWindow = UI::CreateWindow();
     colorWindow.SetAnchor(.74f, .32f);
     colorWindow.SetPivot(0, 0);

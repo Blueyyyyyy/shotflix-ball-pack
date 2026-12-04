@@ -1,4 +1,15 @@
-material filling glass #FF6A23 opacity=0.46 ior=1.33 reflect=0.16 rough=0.14
+material filling game /Game/Packs/EPMasterMaterials/Materials/Instances/Examples/Glass/MI_EP_GlassExample01d.MI_EP_GlassExample01d
+set filling "[Glass] Translucent Color" #FF6A23
+set filling "[Glass] Refraction" -0.0924
+set filling "[Glass] Reflective color" 0.16,0.16,0.16,1
+set filling "[Glass] Curvature" 1.2
+set filling "[Glass] Chromatic Aberration" 0
+set filling "[Specular] Value" 0.16
+set filling "[Opacity] Value" 0.46
+set filling "[Roughness] Value" 0.14
+set filling "Normal Map" /Engine/EngineMaterials/FlatNormal.FlatNormal
+set filling "Base Color" /Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture
+set filling "Fake Cubemap" /HDRIBackdrop/Textures/approaching_storm_4k.approaching_storm_4k
 material bubble glass #FFEBF3 opacity=0.32 rough=0.14
 mesh ../jelly-mold.glb size=100 at=0,0,-50 material=filling
 sphere bubble r=0.56 at=28.3,-12.3,-15.7

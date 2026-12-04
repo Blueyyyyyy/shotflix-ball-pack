@@ -12,7 +12,7 @@ class DieRotation
 }
 
 DieRotation@ dieStart;
-int fortuneBody, fortuneGlass, fortuneDie, fortuneWater;
+int fortuneDie, fortuneWater;
 uint fortuneFace;
 double fortuneScale, fortuneRollAt = -1;
 bool fortuneBuilt;
@@ -57,11 +57,9 @@ void TurnDie(int mesh, const DieRotation &in q)
 
 void ClearFortune()
 {
-    if (fortuneBody != 0) Draw::Remove(fortuneBody);
-    if (fortuneGlass != 0) Draw::Remove(fortuneGlass);
     if (fortuneDie != 0) Draw::Remove(fortuneDie);
     if (fortuneWater != 0) Draw::Remove(fortuneWater);
-    fortuneBody = fortuneGlass = fortuneDie = fortuneWater = 0;
+    fortuneDie = fortuneWater = 0;
     fortuneBuilt = false;
     fortuneScale = 0;
     fortuneRollAt = -1;
@@ -89,24 +87,18 @@ void UpdateFortune(double x, double y, double z, double radius, double now)
     if (!fortuneBuilt)
     {
         fortuneBuilt = true;
-        fortuneBody = Draw::Model(folder + "models/magic-8-shell.txt");
-        fortuneGlass = Draw::Model(folder + "models/magic-8-lens.txt");
         fortuneDie = Draw::Model(folder + "models/magic-8-die.txt");
         fortuneWater = Draw::Model(folder + "models/magic-8-water.txt");
     }
     double scale = radius / 50;
     if (scale != fortuneScale)
     {
-        Draw::Scale(fortuneBody, scale);
-        Draw::Scale(fortuneGlass, scale);
         Draw::Scale(fortuneDie, scale);
         Draw::Scale(fortuneWater, scale);
         fortuneScale = scale;
     }
     float sx, sy;
     double ox, oy, oz, dx, dy, dz;
-    Draw::Move(fortuneBody, x, y, z);
-    Draw::Move(fortuneGlass, x, y, z);
     double ripple = Math::sin(now * 2.5);
     double sinceRoll = now - fortuneRollAt;
     if (fortuneRollAt >= 0 && sinceRoll < 1.4)
@@ -120,8 +112,8 @@ void UpdateFortune(double x, double y, double z, double radius, double now)
 
     double yaw = Math::atan2(-dy, -dx);
     double pitch = Math::atan2(-dz, Math::sqrt(dx*dx + dy*dy));
-    Draw::Turn(fortuneBody, pitch * degrees, yaw * degrees, 0);
-    Draw::Turn(fortuneGlass, pitch * degrees, yaw * degrees, 0);
+    if (countdownBall != 0)
+        Draw::Turn(countdownBall, pitch * degrees, yaw * degrees, 0);
     Draw::Turn(fortuneWater, pitch * degrees, yaw * degrees, .9 * ripple);
     Draw::Move(fortuneDie, x - 15.2 * scale * dx, y - 15.2 * scale * dy,
                z + scale * (1.4 * Math::sin(now * 2.5 - .65) - 15.2 * dz));

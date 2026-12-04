@@ -1,7 +1,12 @@
 material shell glass #909499 opacity=0.18 rough=0.23
 material fleck glass #C4C8CE opacity=0.40 rough=0.24
+material cloud glass #373E4E opacity=0.68 rough=0.34
+set cloud "Opacity" 0.68
+race cloud "Opacity" 0
 ball hidden
 sphere shell r=50
 sphere fleck r=0.9 at=-13,-40,25
 sphere fleck r=0.65 at=-20,-38,23
 sphere fleck r=0.74 at=40,19,-21
+group cloud travel
+mesh tornado-clouds.glb size=64 at=0,0,14 material=cloud

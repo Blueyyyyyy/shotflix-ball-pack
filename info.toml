@@ -1,10 +1,11 @@
 [meta]
 name = "ShotFlix Ball Pack 1"
-version = "1"
+version = "1.1.0"
 author = "ShotFlix"
-description = "I made 10 balls including my own signature ball."
+description = "I made 10 custom balls. Chalk Line, Bubble Wrap, Iron Bloom, ShotFlix, Riso Pop, Jelly Mold, Wood Inlay, Static Ball, Tornado, and Magic 8 Ball. See Settings For More Info."
 min_host = "0.31.0"
+icon = "icon.png"
 
 [script]
-files = ["main.as", "colors.as", "static.as", "tornado.as", "fortune.as", "fortune-faces.as"]
-assets = ["models/*.glb", "models/*.txt", "models/tints/*.txt", "previews/*.png", "sounds/*.wav"]
+files = ["main.as", "colors.as", "static.as", "tornado.as", "fortune.as", "fortune-faces.as", "about.as"]
+assets = ["models/*.glb", "models/*.txt", "models/tints/*.txt", "previews/*.png", "sounds/*.wav", "lineup-settings.png"]

@@ -13,3 +13,13 @@ I made 10 balls including my own signature ball.
 Pick a ball in **Customize > Local**. The pack's **Settings** page lists what each ball does.
 
 Requires Ballest Plugin Manager 0.31.0 or newer.
+
+## Updates
+
+### v1.1.0
+
+- I fixed how the pack restores ball skins after laser deaths and quick restarts. The ball starts at the same size, and the countdown runs once.
+- I kept Tornado's lightning flashes inside the ball and anchored the clouds while the funnel moves.
+- I tested all 10 balls in replays and personal-best ghosts. They use the Public skin you've selected in Ballest, and I added a note about that in Settings.
+- I updated the plugin description to list all 10 balls, added an icon with the full lineup, and corrected the spelling of ShotFlix.
+- I added a larger labeled lineup and white ball descriptions to Settings and removed the extra Ball Pack button from the Home Screen. The Home Screen uses simpler placeholder models.

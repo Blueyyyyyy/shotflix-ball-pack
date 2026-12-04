@@ -1,5 +1,9 @@
 material wrap glass opacity=0.25 rough=0.16
 material seams plastic #30252F rough=0.51
+material display glass #FF671C opacity=0.75 rough=0.24
+set display "Opacity" 0.75
+race display "Opacity" 0
 ball hidden
 mesh bubble-wrap.glb size=100 at=0,0,-50 material=wrap
 mesh bubble-wrap-rims.glb size=98 at=0,0,-49 material=seams
+sphere display r=44

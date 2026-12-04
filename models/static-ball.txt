@@ -1,5 +1,11 @@
 material electrode glow #EB4589 bright=2.5
 material hot glow #FFCFDF bright=2.4
+material dissolve glass opacity=0
+material display glass #281A38 opacity=0.34 rough=0.23
+set display "Opacity" 0.34
+race display "Opacity" 0
 ball hidden
 sphere electrode r=6.6
 sphere hot r=3.3 at=0,-5,2
+sphere dissolve r=50
+sphere display r=49

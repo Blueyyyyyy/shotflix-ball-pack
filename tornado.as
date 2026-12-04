@@ -2,7 +2,6 @@ int stormClouds, stormFunnel, stormRain, stormLitClouds, stormBolt, stormBranche
 double stormNext, stormFlashEnd, stormScale;
 double stormFromX, stormFromY, stormToX, stormToY, stormHeading;
 double stormPathBegins, stormPathEnds;
-bool stormFilter;
 
 void ClearTornado()
 {
@@ -12,11 +11,9 @@ void ClearTornado()
     if (stormLitClouds != 0) Draw::Remove(stormLitClouds);
     if (stormBolt != 0) Draw::Remove(stormBolt);
     if (stormBranches != 0) Draw::Remove(stormBranches);
-    if (stormFilter) PostProcess::Clear();
     stormClouds = stormFunnel = stormRain = stormLitClouds = stormBolt = stormBranches = 0;
     stormNext = stormFlashEnd = stormScale = 0;
     stormToX = stormToY = 0;
-    stormFilter = false;
 }
 
 void PickStormWaypoint(double now)
@@ -90,13 +87,6 @@ void Strike(double now)
         Draw::Show(stormClouds, false);
         Draw::Show(stormLitClouds, true);
     }
-    if (!stormFilter)
-    {
-        PostProcess::SetWeight(0);
-        stormFilter = PostProcess::Set("SceneColorTint", 1.22, 1.30, 1.45, 1);
-        if (!stormFilter)
-            PostProcess::Clear();
-    }
 }
 
 void UpdateTornado(double x, double y, double z, double radius, double now)
@@ -142,7 +132,6 @@ void UpdateTornado(double x, double y, double z, double radius, double now)
         Draw::Move(stormBranches, x, y, z);
         Draw::Glow(stormBolt, .98f, .99f, 1.f, float(1 + 4 * light * light));
         Draw::Glow(stormBranches, .025f, .085f, .55f, float(.38 + 1.3 * light * light));
-        if (stormFilter) PostProcess::SetWeight(.61 * light * light);
     }
     else
     {
@@ -152,6 +141,5 @@ void UpdateTornado(double x, double y, double z, double radius, double now)
         stormFlashEnd = 0;
         Draw::Show(stormLitClouds, false);
         Draw::Show(stormClouds, true);
-        if (stormFilter) PostProcess::SetWeight(0);
     }
 }

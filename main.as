@@ -7,11 +7,8 @@ const double tau = 6.283185307179586;
 const double degrees = 57.29577951308232;
 const double rampMinDrop = 160;
 const double rampMinImpact = .27;
-// BP_MenuBall's home position and sphere radius in Map_MainMenu.
-const double homeBallX = 5801.849718;
-const double homeBallY = 5212.746860;
-const double homeBallZ = 1475.657985;
-const double homeBallRadius = 35;
+// The rolling ball's visible Sphere component scales every attached skin by 0.95.
+const double rollingSkinScale = .95;
 
 class Mark
 {
@@ -32,11 +29,18 @@ string folder;
 string equipped;
 string savedBall;
 string restoreBall;
+string respawnSkin;
+int countdownBall;
 uint registered;
 uint loaded;
 uint popVariant;
 uint packSeed;
 int mapNumber = -1;
+int lastRunId = -1;
+int lastRespawns;
+int lastFalls;
+bool recoveringSkin;
+bool rebuildAfterCountdown;
 bool hadBall;
 bool hasChalkPoint;
 bool trackingDrop;
@@ -65,6 +69,7 @@ void Main()
     folder = Plugins::Folder();
     savedBall = restoreBall = Storage::Get("equipped-ball", "");
     MakeColorMenu();
+    MakePackInfo();
 }
 
 double PackRandom()
@@ -117,8 +122,18 @@ string RememberBall()
     return selected;
 }
 
+void ClearCountdownBall()
+{
+    if (countdownBall == 0)
+        return;
+    Draw::Remove(countdownBall);
+    countdownBall = 0;
+    Race::HideBall(false);
+}
+
 void ClearEffects()
 {
+    ClearCountdownBall();
     ClearPlasma();
     ClearTint();
     ClearTornado();
@@ -448,17 +463,64 @@ void UpdateEffects(double x, double y, double z, double now)
 
 void Update(float dt)
 {
+    UpdatePackInfo();
     RegisterNext();
+    bool restoringSkin = respawnSkin != "";
+    if (restoringSkin)
+    {
+        if (Cosmetics::Equipped(Cosmetics::Ball) == "")
+            Cosmetics::Equip(Cosmetics::Ball, respawnSkin);
+        respawnSkin = "";
+    }
+
     double x, y, z;
     bool hasBall = Race::BallPosition(x, y, z);
     string selected = RememberBall();
     int currentMap = Host::MapNumber();
+    int runId = Race::RunId();
+    int respawns = Race::Respawns();
+    int falls = Race::Falls();
+    bool sameSkin = currentMap == mapNumber && selected == equipped && selected.findFirst(prefix) == 0;
+    recoveringSkin = sameSkin && (recoveringSkin || falls > lastFalls);
+    bool respawned = hasBall && currentMap == mapNumber &&
+                     ((runId >= 0 && (!hadBall || runId != lastRunId)) || respawns != lastRespawns);
+    rebuildAfterCountdown = sameSkin && (rebuildAfterCountdown || (recoveringSkin && respawned));
+    lastRunId = runId;
+    lastRespawns = respawns;
+    lastFalls = falls;
+
+    if (rebuildAfterCountdown && hasBall && Race::IsActive() && Cosmetics::Equip(Cosmetics::Ball, ""))
+    {
+        respawnSkin = selected;
+        recoveringSkin = false;
+        rebuildAfterCountdown = false;
+    }
+
     double dx = x - lastX, dy = y - lastY, dz = z - lastZ;
     bool jumped = hasBall && hadBall && dx * dx + dy * dy + dz * dz > 560 * 560
                   && dt < .075;
-    bool reset = currentMap != mapNumber || selected != equipped || hadBall != hasBall || jumped;
+    bool reset = currentMap != mapNumber || selected != equipped || hadBall != hasBall || jumped || respawned;
     if (reset)
         ClearEffects();
+    // Re-equipping during the countdown restarts it. Show a separate model
+    // until the host can rebuild the worn skin after the countdown.
+    if (rebuildAfterCountdown && hasBall)
+    {
+        if (countdownBall == 0)
+        {
+            countdownBall = Draw::Model(folder + "models/" + selected.substr(prefix.length()) + ".txt");
+            if (countdownBall != 0)
+            {
+                Draw::Scale(countdownBall, rollingSkinScale);
+                Race::HideBall(true);
+            }
+        }
+        if (countdownBall != 0)
+            Draw::Move(countdownBall, x, y, z);
+    }
+    else if (!restoringSkin && respawnSkin == "")
+        ClearCountdownBall();
+
     equipped = selected;
     mapNumber = currentMap;
     hadBall = hasBall;
@@ -474,15 +536,7 @@ void Update(float dt)
     if (UpdateColorMenu(selected, preview))
         BuildRamp(px, py, pz - radius, 0, 0, 1, (facing - 180) / degrees, radius / 50, now);
 
-    bool home = !preview && !hasBall && (tornado || magic || ColorSkin(selected) != "") && UI::MainMenuShown();
-    if (home)
-    {
-        px = homeBallX;
-        py = homeBallY;
-        pz = homeBallZ;
-        radius = homeBallRadius;
-    }
-    if (preview || home)
+    if (preview)
         UpdateTint(selected, px, py, pz, radius, true, now);
     else if (hasBall)
         UpdateTint(selected, x, y, z, 50, false, now, reset ? 0 : dx, reset ? 0 : dy);
@@ -490,13 +544,12 @@ void Update(float dt)
         ClearTint();
 
     bool staticBall = equipped == prefix + "static-ball";
-    if (staticBall && (preview || home))
+    if (staticBall && preview)
     {
-        if (preview)
-            PreviewTouch(px, py, pz, radius, now);
+        PreviewTouch(px, py, pz, radius, now);
         Plasma(px, py, pz, radius, now);
     }
-    if (staticBall && !preview && !home && !hasBall && nextArc != 0)
+    if (staticBall && !preview && !hasBall && nextArc != 0)
         ClearPlasma();
 
     bool shotflix = selected == prefix + "shotflix" && hasBall;
@@ -534,10 +587,9 @@ void Update(float dt)
 
     if (tornado || magic)
     {
-        bool displayBall = preview || home;
-        if (displayBall || hasBall)
+        if (preview || hasBall)
         {
-            if (!displayBall)
+            if (!preview)
             {
                 px = x;
                 py = y;
@@ -547,7 +599,7 @@ void Update(float dt)
             if (tornado)
                 UpdateTornado(px, py, pz, radius, now);
             else
-                UpdateFortune(px, py, pz, radius, now);
+                UpdateFortune(px, py, pz, preview ? radius : radius * rollingSkinScale, now);
         }
         else if (tornado && stormNext != 0)
             ClearTornado();

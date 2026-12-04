@@ -1,3 +1,7 @@
-material marker glass opacity=0
+material dissolve glass opacity=0
+material display glass #C45A75 opacity=0.44 rough=0.19
+set display "Opacity" 0.44
+race display "Opacity" 0
 ball hidden
-sphere marker r=0.5
+sphere dissolve r=50
+mesh jelly-mold.glb size=89 at=0,0,-44.5 material=display
