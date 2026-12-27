@@ -16,6 +16,12 @@ Requires Ballest Plugin Manager 0.31.0 or newer.
 
 ## Updates
 
+### v1.1.1
+
+- Jelly Mold holds its pose in Customize. In play, its rotation follows the ball's travel. I also normalized the rotation after each roll to limit drift.
+- Disabling Pack 1 clears its effects and removes its ten skins from Customize.
+- I raised the script timeout to 125 ms to give the pack more time to load its models.
+
 ### v1.1.0
 
 - I fixed how the pack restores ball skins after laser deaths and quick restarts. The ball starts at the same size, and the countdown runs once.

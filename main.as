@@ -80,6 +80,13 @@ double PackRandom()
     return double(packSeed >> 8) / 16777216;
 }
 
+void OnDisabled()
+{
+    ClearEffects();
+    for (uint i = 0; i < ids.length(); ++i)
+        Cosmetics::RemoveBall(prefix + ids[i]);
+}
+
 void RegisterNext()
 {
     if (registered == ids.length())

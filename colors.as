@@ -62,10 +62,11 @@ void RollJelly(double dx, double dy)
         double y = rw * jellyY + ry * jellyW - rx * jellyZ;
         double z = rw * jellyZ + rx * jellyY - ry * jellyX;
         double w = rw * jellyW - rx * jellyX - ry * jellyY;
-        jellyX = x;
-        jellyY = y;
-        jellyZ = z;
-        jellyW = w;
+        double length = Math::sqrt(x*x + y*y + z*z + w*w);
+        jellyX = x / length;
+        jellyY = y / length;
+        jellyZ = z / length;
+        jellyW = w / length;
     }
     double pitch = 2 * (jellyW * jellyY - jellyZ * jellyX);
     double yaw = Math::atan2(2 * (jellyW * jellyZ + jellyX * jellyY), 1 - 2 * (jellyY*jellyY + jellyZ*jellyZ));
@@ -103,7 +104,7 @@ void UpdateTint(const string &in selected, double x, double y, double z, double 
     if (skin == "jelly-mold")
     {
         if (preview)
-            Draw::Turn(tintShape, 19, now * 42, -13);
+            Draw::Turn(tintShape, 19, 0, -13);
         else
             RollJelly(dx, dy);
     }
