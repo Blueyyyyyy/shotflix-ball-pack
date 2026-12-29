@@ -1,4 +1,4 @@
-# ShotFlix Ball Pack 1
+# ShotFlix Ballpack 1
 
 I made 10 balls including my own signature ball.
 
@@ -12,9 +12,15 @@ I made 10 balls including my own signature ball.
 
 Pick a ball in **Customize > Local**. The pack's **Settings** page lists what each ball does.
 
-Requires Ballest Plugin Manager 0.31.0 or newer.
+Requires Ballest Plugin Manager 0.40.5 or newer.
 
 ## Updates
+
+### v1.1.2
+
+Removed the laser re-equip workaround and temporary countdown model. Pack 1 now uses the host’s built-in recovery and no longer calls the unsupported Cosmetics::RemoveBall API. Jelly Mold retains its travel-based rotation.
+
+The host handles finish detection and laser recovery. The pack applies no timing adjustment.
 
 ### v1.1.1
 

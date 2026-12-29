@@ -112,8 +112,6 @@ void UpdateFortune(double x, double y, double z, double radius, double now)
 
     double yaw = Math::atan2(-dy, -dx);
     double pitch = Math::atan2(-dz, Math::sqrt(dx*dx + dy*dy));
-    if (countdownBall != 0)
-        Draw::Turn(countdownBall, pitch * degrees, yaw * degrees, 0);
     Draw::Turn(fortuneWater, pitch * degrees, yaw * degrees, .9 * ripple);
     Draw::Move(fortuneDie, x - 15.2 * scale * dx, y - 15.2 * scale * dy,
                z + scale * (1.4 * Math::sin(now * 2.5 - .65) - 15.2 * dz));

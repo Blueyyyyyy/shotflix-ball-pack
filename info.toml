@@ -1,9 +1,9 @@
 [meta]
-name = "ShotFlix Ball Pack 1"
-version = "1.1.1"
+name = "ShotFlix Ballpack 1"
+version = "1.1.2"
 author = "ShotFlix"
 description = "I made 10 custom balls. Chalk Line, Bubble Wrap, Iron Bloom, ShotFlix, Riso Pop, Jelly Mold, Wood Inlay, Static Ball, Tornado, and Magic 8 Ball. See Settings For More Info."
-min_host = "0.31.0"
+min_host = "0.40.5"
 icon = "icon.png"
 
 [script]
