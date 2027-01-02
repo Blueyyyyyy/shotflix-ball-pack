@@ -9,4 +9,4 @@ icon = "icon.png"
 [script]
 timeout = 125
 files = ["main.as", "colors.as", "static.as", "tornado.as", "fortune.as", "fortune-faces.as", "about.as"]
-assets = ["models/*.glb", "models/*.txt", "models/tints/*.txt", "previews/*.png", "sounds/*.wav", "lineup-settings.png"]
+assets = ["CREDITS.txt", "models/*.glb", "models/*.txt", "models/tints/*.txt", "previews/*.png", "sounds/*.wav", "lineup-settings.png"]
